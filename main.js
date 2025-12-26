@@ -9,13 +9,23 @@ let selected = null;
 let mistakes = 0;
 let seconds = 0;
 let timer;
+let currentDifficulty = 'medium';
 
-async function startNewGame() {
-    messageElement.innerText = "Magical things are loading... ✨";
+async function startNewGame(difficulty = currentDifficulty) {
+    currentDifficulty = difficulty;
+    
+    // UI Feedback for Difficulty buttons
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.classList.contains(difficulty)) btn.classList.add('active');
+    });
+
+    messageElement.innerText = `Fetching ${difficulty} board... ✨`;
     gridElement.style.opacity = "0.4";
 
     try {
-        const response = await fetch('https://sudoku-api.vercel.app/api/dosuku');
+        // Dosuku API allows query params for difficulty
+        const response = await fetch(`https://sudoku-api.vercel.app/api/dosuku?difficulty=${difficulty}`);
         const data = await response.json();
         const game = data.newboard.grids[0];
 
@@ -26,7 +36,7 @@ async function startNewGame() {
         seconds = 0;
         selected = null;
         mistakesElement.innerText = "0/3";
-        messageElement.innerText = `Mode: ${game.difficulty} 🎀`;
+        messageElement.innerText = `Ready! (${difficulty}) 🎀`;
         gridElement.style.opacity = "1";
 
         clearInterval(timer);
@@ -43,7 +53,7 @@ function render() {
     board.forEach((val, i) => {
         const cell = document.createElement('div');
         cell.className = 'cell';
-        cell.id = `cell-${i}`; // ID for arrow key navigation
+        cell.id = `cell-${i}`;
         if (val !== 0) {
             cell.innerText = val;
             cell.classList.add('fixed');
@@ -63,29 +73,20 @@ function selectCell(index) {
     }
 }
 
-// --- NEW KEYBOARD LOGIC ---
+// Keyboard Listeners
 document.addEventListener('keydown', (e) => {
     if (selected === null) return;
 
-    // Number Keys (1-9)
-    if (e.key >= '1' && e.key <= '9') {
-        handleInput(parseInt(e.key));
-    }
-    // Erase Keys (Backspace, Delete, or 0)
-    else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
-        handleInput(0);
-    }
-    // Arrow Key Navigation
+    if (e.key >= '1' && e.key <= '9') handleInput(parseInt(e.key));
+    else if (e.key === 'Backspace' || e.key === '0') handleInput(0);
     else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
-        e.preventDefault(); // Prevent page scrolling
+        e.preventDefault();
         let row = Math.floor(selected / 9);
         let col = selected % 9;
-
         if (e.key === 'ArrowUp' && row > 0) row--;
         if (e.key === 'ArrowDown' && row < 8) row++;
         if (e.key === 'ArrowLeft' && col > 0) col--;
         if (e.key === 'ArrowRight' && col < 8) col++;
-
         selectCell(row * 9 + col);
     }
 });
@@ -114,11 +115,10 @@ function handleInput(num) {
 
 function getHint() {
     if (selected === null || board[selected] !== 0) {
-        messageElement.innerText = "Pick an empty spot first! 💡";
+        messageElement.innerText = "Pick an empty spot! 💡";
         return;
     }
     handleInput(solution[selected]);
-    messageElement.innerText = "A little magic for you! ✨";
 }
 
 function startTimer() {
@@ -136,8 +136,8 @@ function verifyWin() {
         messageElement.innerText = "YAY! You're amazing! 💖";
         clearInterval(timer);
     } else {
-        messageElement.innerText = "Almost! Keep going! 🌸";
+        messageElement.innerText = "Keep going! 🌸";
     }
 }
 
-window.onload = startNewGame;
+window.onload = () => startNewGame('medium');
