@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@1,400..900&display=swap');
 
 :root {
     --bg-color: #fff5f8;
@@ -10,12 +10,14 @@
 
 body {
     background-color: var(--bg-color);
-    font-family: 'Varela Round', sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     margin: 0;
+    font-family: "Alegreya", serif;
+    font-optical-sizing: auto;
+    font-style: italic;
 }
 
 .game-card {
