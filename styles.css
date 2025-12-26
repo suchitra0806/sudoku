@@ -2,10 +2,10 @@
 
 :root {
     --bg-color: #fff5f8;
-    --accent-pink: #ff85a1;
-    --soft-pink: #ffc2d1;
-    --border-color: #ffb3c1;
-    --success-green: #b9e4c9;
+    --accent-pink: #8a0222;
+    --soft-pink: #9b2845;
+    --border-color: #34010a;
+    --success-green: #0b622b;
 }
 
 body {
@@ -115,9 +115,9 @@ body {
     flex: 1;
 }
 
-.new-btn { background: var(--accent-pink); }
-.hint-btn { background: #a2d2ff; }
-.verify-btn { background: var(--success-green); color: #356346; }
+.new-btn { background: var(--accent-pink); font-family: "Alegreya", serif; font-optical-sizing: auto; font-style: italic;}
+.hint-btn { background: #023360; font-family: "Alegreya", serif; font-optical-sizing: auto; font-style: italic;}
+.verify-btn { background: var(--success-green); color: #b4efca; font-family: "Alegreya", serif; font-optical-sizing: auto; font-style: italic; }
 
 #message { height: 20px; color: var(--accent-pink); margin-top: 15px; font-weight: bold; }
 
