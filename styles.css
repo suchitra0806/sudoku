@@ -118,3 +118,17 @@ body {
 .verify-btn { background: var(--success-green); color: #356346; }
 
 #message { height: 20px; color: var(--accent-pink); margin-top: 15px; font-weight: bold; }
+
+.cell.selected {
+    background: #ffe3e8;
+    outline: 3px solid var(--accent-pink);
+    outline-offset: -3px;
+    z-index: 2; /* Ensures the outline sits above the grid lines */
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { background-color: #ffe3e8; }
+    50% { background-color: #ffd1dc; }
+    100% { background-color: #ffe3e8; }
+}

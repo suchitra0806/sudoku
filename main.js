@@ -43,19 +43,52 @@ function render() {
     board.forEach((val, i) => {
         const cell = document.createElement('div');
         cell.className = 'cell';
+        cell.id = `cell-${i}`; // ID for arrow key navigation
         if (val !== 0) {
             cell.innerText = val;
             cell.classList.add('fixed');
         } else {
-            cell.onclick = () => {
-                document.querySelectorAll('.cell').forEach(c => c.classList.remove('selected'));
-                cell.classList.add('selected');
-                selected = i;
-            };
+            cell.onclick = () => selectCell(i);
         }
         gridElement.appendChild(cell);
     });
 }
+
+function selectCell(index) {
+    document.querySelectorAll('.cell').forEach(c => c.classList.remove('selected'));
+    const target = document.getElementById(`cell-${index}`);
+    if (target) {
+        target.classList.add('selected');
+        selected = index;
+    }
+}
+
+// --- NEW KEYBOARD LOGIC ---
+document.addEventListener('keydown', (e) => {
+    if (selected === null) return;
+
+    // Number Keys (1-9)
+    if (e.key >= '1' && e.key <= '9') {
+        handleInput(parseInt(e.key));
+    }
+    // Erase Keys (Backspace, Delete, or 0)
+    else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
+        handleInput(0);
+    }
+    // Arrow Key Navigation
+    else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault(); // Prevent page scrolling
+        let row = Math.floor(selected / 9);
+        let col = selected % 9;
+
+        if (e.key === 'ArrowUp' && row > 0) row--;
+        if (e.key === 'ArrowDown' && row < 8) row++;
+        if (e.key === 'ArrowLeft' && col > 0) col--;
+        if (e.key === 'ArrowRight' && col < 8) col++;
+
+        selectCell(row * 9 + col);
+    }
+});
 
 function handleInput(num) {
     if (selected === null) return;
