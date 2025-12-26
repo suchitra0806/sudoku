@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastel Sudoku Deluxe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>✨ Pastel Sudoku ✨</h1>
+        
+        <div class="status-bar">
+            <span>Time: <b id="timer">00:00</b></span>
+            <span>Mistakes: <b id="mistakes">0/3</b></span>
+        </div>
+
+        <div id="grid" class="grid-9"></div>
+
+        <div class="keypad">
+            <div class="num-row">
+                <button onclick="inputNumber(1)">1</button>
+                <button onclick="inputNumber(2)">2</button>
+                <button onclick="inputNumber(3)">3</button>
+                <button onclick="inputNumber(4)">4</button>
+                <button onclick="inputNumber(5)">5</button>
+            </div>
+            <div class="num-row">
+                <button onclick="inputNumber(6)">6</button>
+                <button onclick="inputNumber(7)">7</button>
+                <button onclick="inputNumber(8)">8</button>
+                <button onclick="inputNumber(9)">9</button>
+                <button class="erase" onclick="inputNumber(0)">✖</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="new-game-btn" onclick="loadRandomGame()">New Game 🌸</button>
+            <button class="check-btn" onclick="checkSolution()">Verify ✨</button>
+        </div>
+        <p id="message"></p>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
