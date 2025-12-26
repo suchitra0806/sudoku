@@ -3,41 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pastel Sudoku Deluxe</title>
+    <title>🌸 Kawaii Sudoku 🌸</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="game-container">
-        <h1>Sudoku</h1>
+    <div class="game-card">
+        <h1 class="title">✨ Sudoku Magic ✨</h1>
         
         <div class="status-bar">
-            <span>🕒 <span id="timer">00:00</span></span>
-            <span>❌ Mistakes: <span id="mistakes">0/3</span></span>
+            <div class="stat">🕒 <span id="timer">00:00</span></div>
+            <div class="stat">❌ <span id="mistakes">0/3</span></div>
         </div>
 
-        <div id="grid" class="grid-9"></div>
+        <div id="grid-container">
+            <div id="grid" class="grid-9"></div>
+        </div>
 
         <div class="keypad">
-            <div class="num-row">
-                <button onclick="handleInput(1)">1</button>
-                <button onclick="handleInput(2)">2</button>
-                <button onclick="handleInput(3)">3</button>
-                <button onclick="handleInput(4)">4</button>
-                <button onclick="handleInput(5)">5</button>
-            </div>
-            <div class="num-row">
-                <button onclick="handleInput(6)">6</button>
-                <button onclick="handleInput(7)">7</button>
-                <button onclick="handleInput(8)">8</button>
-                <button onclick="handleInput(9)">9</button>
-                <button onclick="handleInput(0)" class="erase-btn">✖</button>
-            </div>
+            <button class="num-btn" onclick="handleInput(1)">1</button>
+            <button class="num-btn" onclick="handleInput(2)">2</button>
+            <button class="num-btn" onclick="handleInput(3)">3</button>
+            <button class="num-btn" onclick="handleInput(4)">4</button>
+            <button class="num-btn" onclick="handleInput(5)">5</button>
+            <button class="num-btn" onclick="handleInput(6)">6</button>
+            <button class="num-btn" onclick="handleInput(7)">7</button>
+            <button class="num-btn" onclick="handleInput(8)">8</button>
+            <button class="num-btn" onclick="handleInput(9)">9</button>
+            <button class="num-btn erase" onclick="handleInput(0)">✖</button>
         </div>
 
         <div class="controls">
-            <button class="new-game-btn" onclick="startNewGame()">New Game 🌸</button>
-            <button class="check-btn" onclick="verifyWin()">Verify ✨</button>
+            <button class="main-btn new-btn" onclick="startNewGame()">New Game 🎀</button>
+            <button class="main-btn hint-btn" onclick="getHint()">Hint 💡</button>
+            <button class="main-btn verify-btn" onclick="verifyWin()">Verify ✨</button>
         </div>
+        
         <p id="message"></p>
     </div>
     <script src="main.js"></script>
