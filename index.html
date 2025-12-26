@@ -8,35 +8,35 @@
 </head>
 <body>
     <div class="game-container">
-        <h1>✨ Pastel Sudoku ✨</h1>
+        <h1>Sudoku</h1>
         
         <div class="status-bar">
-            <span>Time: <b id="timer">00:00</b></span>
-            <span>Mistakes: <b id="mistakes">0/3</b></span>
+            <span>🕒 <span id="timer">00:00</span></span>
+            <span>❌ Mistakes: <span id="mistakes">0/3</span></span>
         </div>
 
         <div id="grid" class="grid-9"></div>
 
         <div class="keypad">
             <div class="num-row">
-                <button onclick="inputNumber(1)">1</button>
-                <button onclick="inputNumber(2)">2</button>
-                <button onclick="inputNumber(3)">3</button>
-                <button onclick="inputNumber(4)">4</button>
-                <button onclick="inputNumber(5)">5</button>
+                <button onclick="handleInput(1)">1</button>
+                <button onclick="handleInput(2)">2</button>
+                <button onclick="handleInput(3)">3</button>
+                <button onclick="handleInput(4)">4</button>
+                <button onclick="handleInput(5)">5</button>
             </div>
             <div class="num-row">
-                <button onclick="inputNumber(6)">6</button>
-                <button onclick="inputNumber(7)">7</button>
-                <button onclick="inputNumber(8)">8</button>
-                <button onclick="inputNumber(9)">9</button>
-                <button class="erase" onclick="inputNumber(0)">✖</button>
+                <button onclick="handleInput(6)">6</button>
+                <button onclick="handleInput(7)">7</button>
+                <button onclick="handleInput(8)">8</button>
+                <button onclick="handleInput(9)">9</button>
+                <button onclick="handleInput(0)" class="erase-btn">✖</button>
             </div>
         </div>
 
         <div class="controls">
-            <button class="new-game-btn" onclick="loadRandomGame()">New Game 🌸</button>
-            <button class="check-btn" onclick="checkSolution()">Verify ✨</button>
+            <button class="new-game-btn" onclick="startNewGame()">New Game 🌸</button>
+            <button class="check-btn" onclick="verifyWin()">Verify ✨</button>
         </div>
         <p id="message"></p>
     </div>
